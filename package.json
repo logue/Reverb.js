@@ -19,7 +19,7 @@
   "homepage": "https://github.com/logue/Reverb.js",
   "repository": {
     "type": "git",
-    "url": "git@github.com:logue/Reverb.js.git"
+    "url": "git+https://github.com/logue/Reverb.js.git"
   },
   "bugs": {
     "url": "https://github.com/logue/Reverb.js/issues"
