@@ -1,0 +1,22 @@
+version: 2.1
+
+jobs:
+  test:
+    docker:
+      - image: cimg/node:26.15.1
+    resource_class: medium
+    steps:
+      - checkout
+      # --ignore-scripts skips "prepare" (Git hooks), which CI does not need.
+      - run:
+          name: Install dependencies
+          command: pnpm install --frozen-lockfile --ignore-scripts
+      # Results are uploaded by `store-test-results` in test-suites.yml.
+      - run:
+          name: Test
+          command: circleci testsuite run "ci tests"
+
+workflows:
+  test:
+    jobs:
+      - test
