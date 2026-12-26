@@ -84,13 +84,13 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.185.4",
+    "@types/three": "^0.188.0",
     "@vue-devtools-rstack/rsbuild": "^0.1.0",
     "@vue/compiler-sfc": "^3.5.48",
     "annealer": "^0.4.2",
     "cross-env": "^10.1.0",
     "eslint-config-prettier": "^10.2.0",
-    "mermaid": "^11.17.0",
+    "mermaid": "^13.0.0",
     "npm-run-all2": "^9.1.0",
     "prettier-plugin-yaml": "^1.4.3",
     "react": "^19.3.1",
@@ -98,7 +98,7 @@
     "rimraf": "^6.1.6",
     "rstack": "^0.10.3",
     "taze": "^21.4.0",
-    "three": "^0.185.1",
+    "three": "^0.188.0",
     "typescript": "^7.1.2",
     "vize": "^0.935.0",
     "vue": "^3.5.48"
@@ -106,7 +106,7 @@
   "peerDependencies": {
     "@thi.ng/colored-noise": "^1",
     "@thi.ng/random": "^4",
-    "@thi.ng/transducers": "^9.6.0"
+    "@thi.ng/transducers": "^9.7"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
