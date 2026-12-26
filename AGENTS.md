@@ -1,16 +1,20 @@
 # AGENTS.md
 
-You are an expert in TypeScript, Rsbuild, Rslib, Rstest, and library development. You write maintainable, performant, and accessible code.
+This project uses Rstack CLI as its JS toolchain:
+
+- Read the docs linked from `node_modules/rstack/docs/llms.txt` when needed
+- Online docs: <https://rstack.rs/llms.txt>
+- Run `rs -h` for CLI help
 
 ## Setup & Overview
 
-- **Build tool**: Rslib (for build library), Rsbuild (for demo site)
-- **Linter**: Rslint and Biome
+- **Build tools**: Rstack (Rslib for library, Rsbuild with Vue and Carbon for the demo, Rspress for documentation site)
+- **Linter**: Rslint and Prettier
 - **Testing**: Rstest
 - **Language**: TypeScript 7
 - **Package manager**: pnpm (do not use npm or yarn)
 
-**Last updated**: 2026-08-17
+**Last updated**: 2026-12-26
 **Verified with**: `package.json` in this repository
 
 ### Tool Versions
@@ -19,10 +23,8 @@ See `package.json` for authoritative dependency versions.
 
 This guide assumes:
 
-- TypeScript 7.0.2 or later
-- Rsbuild 2.1.13 or later
-- Rslib 0.23.2 or later
-- Rstest 0.11.8 or later
+- TypeScript 7.1.2 or later
+- rstack 0.10.3 or later
 
 **If you encounter version-related issues, check `package.json` directly—it is the source of truth.**
 
@@ -36,7 +38,7 @@ This guide assumes:
 Recommended extensions are listed in `.vscode/extensions.json`.
 Formatter and linter are configured in `.vscode/settings.json`:
 
-- Default formatter: **Biome**
+- Default formatter: **Prettier**
 - Format on save: enabled
 - Auto-fix on save: Rslint
 
@@ -46,56 +48,71 @@ When you open the project in VS Code, you'll be prompted to install recommended 
 
 ### Project Structure
 
-This project uses two complementary build tools:
+This project uses the Rstack CLI as a unified interface for the library,
+demo, tests, and linting:
 
-- **Rslib** - Builds the library for distribution (ESM, CJS, etc.)
+- **Rslib** - Builds the library for distribution (ESM and UMD)
   - Command: `pnpm run build`
   - Output: `dist/` (published to npm)
-  - Configuration: `rslib.config.ts`, `tsconfig.rslib.json`
-- **Rsbuild** - Builds the demo and documentation site
+- **Rsbuild** - Builds the demo (Playground).
+  - Command: `pnpm run build:demo`
+  - Output: `src-docs/public/demo/` (served by the documentation site and embedded on its Playground page)
+- **Rspress** - Builds the documentation site
+  - Source: `src-docs/`
   - Command: `pnpm run build:docs`
-  - Output: `docs/` (for manual testing and validation)
-  - Configuration: `rsbuild.config.ts`, `tsconfig.rsbuild.json`
-  - Purpose: Interactive demo to verify library functionality during development
+  - Output: `docs/`
+- **Rstest** - Runs the test suite
+  - Command: `pnpm run test`
+- **Rslint, Prettier, and annealer** - Lints and formats the project
+  - Command: `pnpm run lint`
 
-#### TypeScript Configuration Strategy
+All tool configuration is defined in `rstack.config.ts` through
+`define.app`, `define.doc`, `define.lib`, `define.test`, `define.lint`, and `define.fmt`.
+TypeScript compiler options remain separated by use case:
 
-TypeScript configurations are organized by **tool name, not by purpose**:
+- `tsconfig.rslib.json` - Library source and declaration generation
+- `tsconfig.rsbuild.json` - Demo application
+- `tsconfig.rspress.json` - Documentation site and theme
+- `tsconfig.rstest.json` - Tests
 
-- `tsconfig.rslib.json` - Library bundling configuration
-- `tsconfig.rsbuild.json` - Demo/documentation site configuration
-- `tsconfig.rstest.json` - Testing configuration (if applicable)
-
-This approach eliminates conditional branching based on build purpose.
-Instead, each tool has its own explicit configuration namespace,
-making the build pipeline transparent and maintainable.
+The library itself must not depend on Vue, React, or Carbon. Vue and Carbon Web Components are only
+for `src-demo/`, and React is only for `src-docs/` and `theme/`.
 
 ### Development Workflow
 
-- `pnpm run dev` - Watch mode for library
-- `pnpm run dev:docs` - Local dev server for demo site with hot reload
+- `pnpm run dev` - Start the demo development server with hot reload
+- `pnpm run build` - Build the library for production
+- `pnpm run build:demo` - Build the demo application into `src-docs/public/demo/` for the documentation site's Playground page
+- `pnpm run preview` - Preview the built demo application
+- `pnpm run dev:docs` - Start the Rspress documentation server
+- `pnpm run build:docs` - Build the documentation into `docs/`
+- `pnpm run preview:docs` - Preview the built documentation site
 
 ## Commands
 
-- `pnpm run build` - Build the library for production
-- `pnpm run build:docs` - Build the demo site
-- `pnpm run dev` - Watch mode for library
-- `pnpm run dev:docs` - Dev server with hot reload
-- `pnpm run preview` - Preview the built demo site
-- `pnpm run test` - Run tests
+- `pnpm run dev` - Start the demo development server with hot reload
+- `pnpm run dev:docs` - Start the Rspress documentation server
+- `pnpm run build:docs` - Build the documentation into `docs/`
+- `pnpm run preview:docs` - Preview the built documentation site
+- `pnpm run lint` - Lint and format all code (annealer + Rslint + Prettier)
+- `pnpm run analyze` - Analyze library build artifacts
+- `pnpm run type-check` - Check the types of the library, demo, documentation, and tests
+- `pnpm run test` - Run tests at once
 - `pnpm run test:watch` - Watch mode for tests
-- `pnpm run lint` - Lint and format all code (Biome + Rslint)
-- `pnpm run inspect` - Inspect final rslib config
-- `pnpm run inspect:docs` - Inspect final rsbuild config
 - `pnpm run clean` - Remove build artifacts
-- `pnpm run clean:hard` - Remove build artifact and build caches.
+- `pnpm run clean:hard` - Remove build artifact and build caches
 
-## Documentation
+### Rspress Documentation
 
-- Rslib: <https://rslib.rs/llms.txt>
-- Rsbuild: <https://rsbuild.rs/llms.txt>
-- Rslint: <https://rslint.rs/llms.txt>
-- Rstest: <https://rstest.rs/llms.txt>
+The documentation site is configured with `define.doc()` in `rstack.config.ts`.
+Its source root is `src-docs/` and its generated output is `docs/`; keep these
+paths aligned with the Rspress config and the package scripts. Validate changes
+with `pnpm run build:docs`.
+
+- `src-docs/en/` and `src-docs/ja/` must have the same files, headings, tables, and code blocks. Update both together.
+- Give translated headings the same ASCII anchor (`## 見出し \{#anchor}`) so that links work in both languages.
+- The Playground (`src-demo/`) is English only; do NOT localize it.
+- Keep the presets in `src-demo/types/Settings.ts` and `src-docs/*/guide/presets.md` in sync.
 
 ## Code Style
 
@@ -138,12 +155,12 @@ Consolidate type and default values together:
 
 ```ts
 // types/Options.ts
-import type { Options } from "./Options.d.ts";
+import type { Options } from './Options.d.ts';
 
 /** Default configuration */
 export const Options: Options = {
-  someText: "white",
-  someNumber: 1,
+  someText: 'white',
+  someNumber: 1
 };
 ```
 
@@ -199,7 +216,7 @@ function handler(data: { value?: string }) {}
 // Immediately after JSON parsing: Normalize to allow null values
 const apiData = JSON.parse(json);
 const normalized = {
-  value: apiData.value ?? undefined,
+  value: apiData.value ?? undefined
 };
 
 // The following is based on undefined
@@ -214,11 +231,12 @@ process(normalized.value);
 
 ## Formatting
 
-- Use Biome
-- Use Rslint for linting
+- Prettier formats the code (`define.fmt()` in `rstack.config.ts`), and Rslint checks it
 - **Indentation**: Two spaces
+- **Line width**: 100
 - **Semicolons**: Use semicolons
 - **Quotes**: Single quotes
+- **Trailing commas**: None
 
 ### Naming Conventions
 
@@ -328,3 +346,21 @@ Example:
 
 - ✓ Tests in `` `__tests__` `` directories
 - ✗ Tests in `**tests**` directories (incorrect)
+
+## Documentation Links
+
+- Rstack CLI: <https://rstack.rs/llms.txt>
+- Rslib: <https://rslib.rs/llms.txt>
+- Rsbuild: <https://rsbuild.rs/llms.txt>
+- Rspress: <https://rspress.rs/llms.txt>
+- Rslint: <https://rslint.rs/llms.txt>
+- Rstest: <https://rstest.rs/llms.txt>
+
+## Git & PR Rules
+
+- Commit messages follow [**Conventional Commits**](https://www.conventionalcommits.org/):
+  ```
+  feat(auth): add JWT refresh token rotation
+  fix(api): handle 429 rate limit with exponential backoff
+  docs: update README setup instructions
+  ```

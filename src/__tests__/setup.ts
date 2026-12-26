@@ -1,49 +1,47 @@
 /**
  * Test setup and utility functions
  */
-import { rs } from '@rstest/core';
+import { rs } from 'rstack/test';
 
 // Mock Web Audio API for testing
 export const createMockAudioContext = (): AudioContext => {
   const mockAudioContext = {
-    sampleRate: 44100,
+    sampleRate: 44_100,
     state: 'running',
     createBuffer: rs
       .fn()
-      .mockImplementation(
-        (channels: number, length: number, sampleRate: number) => ({
-          numberOfChannels: channels,
-          length,
-          sampleRate,
-          getChannelData: rs.fn().mockReturnValue(new Float32Array(length)),
-        }),
-      ),
+      .mockImplementation((channels: number, length: number, sampleRate: number) => ({
+        numberOfChannels: channels,
+        length,
+        sampleRate,
+        getChannelData: rs.fn().mockReturnValue(new Float32Array(length))
+      })),
     createGain: rs.fn().mockReturnValue({
       gain: {
-        value: 1,
+        value: 1
       },
       connect: rs.fn(),
-      disconnect: rs.fn(),
+      disconnect: rs.fn()
     }),
     createBiquadFilter: rs.fn().mockReturnValue({
       type: 'allpass',
       frequency: {
-        value: 350,
+        value: 350
       },
       Q: {
-        value: 1,
+        value: 1
       },
       connect: rs.fn(),
-      disconnect: rs.fn(),
+      disconnect: rs.fn()
     }),
     createConvolver: rs.fn().mockReturnValue({
-      buffer: null,
+      buffer: undefined,
       connect: rs.fn(),
-      disconnect: rs.fn(),
+      disconnect: rs.fn()
     }),
     close: rs.fn(),
     resume: rs.fn(),
-    suspend: rs.fn(),
+    suspend: rs.fn()
   } as unknown as AudioContext;
 
   return mockAudioContext;
@@ -59,7 +57,7 @@ export const createMockAudioNode = (): AudioNode => {
     numberOfOutputs: 1,
     channelCount: 2,
     channelCountMode: 'max',
-    channelInterpretation: 'speakers',
+    channelInterpretation: 'speakers'
   } as unknown as AudioNode;
 
   return mockAudioNode;

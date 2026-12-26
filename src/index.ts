@@ -1,6 +1,8 @@
 import { white } from '@thi.ng/colored-noise/white';
-import type { INorm } from '@thi.ng/random';
 import { take } from '@thi.ng/transducers';
+
+import type { INorm } from '@thi.ng/random';
+
 import { Meta } from '@/types/Meta';
 import { Noise, type NoiseGenerator } from '@/types/Noise';
 import { ReverbOptions } from '@/types/ReverbOptions';
@@ -36,14 +38,14 @@ export default class Reverb {
   /**
    * Constructor
    *
-   * @param ctx - Root AudioContext
+   * @param context - Root AudioContext
    * @param options - Configure
    */
-  constructor(ctx: AudioContext, options: Partial<ReverbOptions> = {}) {
-    this.ctx = ctx;
+  constructor(context: AudioContext, options: Partial<ReverbOptions> = {}) {
+    this.ctx = context;
     this.options = {
       ...ReverbOptions,
-      ...options,
+      ...options
     };
 
     this.wetGainNode = this.ctx.createGain();
@@ -109,16 +111,11 @@ export default class Reverb {
    * @param mix - Ratio (0~1)
    */
   public mix(mix: number): void {
-    this.assertRange(
-      mix,
-      0,
-      1,
-      '[Reverb.js] Dry/Wet ratio must be between 0 to 1.',
-    );
+    this.assertRange(mix, 0, 1, '[Reverb.js] Dry/Wet ratio must be between 0 to 1.');
     this.options.mix = mix;
     this.dryGainNode.gain.value = 1 - mix;
     this.wetGainNode.gain.value = mix;
-    console.debug(`[Reverb.js] Set dry/wet ratio to ${mix * 100}%`);
+    console.debug(`[Reverb.js] Set dry/wet ratio to ${String(mix * 100)}%`);
   }
 
   /**
@@ -131,13 +128,11 @@ export default class Reverb {
       value,
       1,
       50,
-      '[Reverb.js] Time length of impulse response must be less than 50sec.',
+      '[Reverb.js] Time length of impulse response must be less than 50sec.'
     );
     this.options.time = value;
     this.buildImpulse();
-    console.debug(
-      `[Reverb.js] Set impulse response time length to ${value}sec.`,
-    );
+    console.debug(`[Reverb.js] Set impulse response time length to ${String(value)}sec.`);
   }
 
   /**
@@ -150,11 +145,11 @@ export default class Reverb {
       value,
       0,
       100,
-      '[Reverb.js] Impulse Response decay level must be less than 100.',
+      '[Reverb.js] Impulse Response decay level must be less than 100.'
     );
     this.options.decay = value;
     this.buildImpulse();
-    console.debug(`[Reverb.js] Set impulse response decay level to ${value}.`);
+    console.debug(`[Reverb.js] Set impulse response decay level to ${String(value)}.`);
   }
 
   /**
@@ -167,13 +162,11 @@ export default class Reverb {
       value,
       0,
       100,
-      '[Reverb.js] Impulse Response delay time must be less than 100.',
+      '[Reverb.js] Impulse Response delay time must be less than 100.'
     );
     this.options.delay = value;
     this.buildImpulse();
-    console.debug(
-      `[Reverb.js] Set impulse response delay time to ${value}sec.`,
-    );
+    console.debug(`[Reverb.js] Set impulse response delay time to ${String(value)}sec.`);
   }
 
   /**
@@ -184,9 +177,7 @@ export default class Reverb {
   public reverse(reverse: boolean): void {
     this.options.reverse = reverse;
     this.buildImpulse();
-    console.debug(
-      `[Reverb.js] Impulse response is ${reverse ? '' : 'not '}reversed.`,
-    );
+    console.debug(`[Reverb.js] Impulse response is ${reverse ? '' : 'not '}reversed.`);
   }
 
   /**
@@ -205,15 +196,10 @@ export default class Reverb {
    * @param freq - Frequency
    */
   public filterFreq(freq: number): void {
-    this.assertRange(
-      freq,
-      20,
-      20000,
-      'Filter frequrncy must be between 20 and 20000.',
-    );
+    this.assertRange(freq, 20, 20_000, 'Filter frequrncy must be between 20 and 20000.');
     this.options.filterFreq = freq;
     this.filterNode.frequency.value = this.options.filterFreq;
-    console.debug(`[Reverb.js] Set filter frequency to ${freq}Hz.`);
+    console.debug(`[Reverb.js] Set filter frequency to ${String(freq)}Hz.`);
   }
 
   /**
@@ -222,15 +208,10 @@ export default class Reverb {
    * @param q - Quality
    */
   public filterQ(q: number): void {
-    this.assertRange(
-      q,
-      0,
-      10,
-      '[Reverb.js] Filter Q value must be between 0 and 10.',
-    );
+    this.assertRange(q, 0, 10, '[Reverb.js] Filter Q value must be between 0 and 10.');
     this.options.filterQ = q;
     this.filterNode.Q.value = this.options.filterQ;
-    console.debug(`[Reverb.js] Set filter Q to ${q}.`);
+    console.debug(`[Reverb.js] Set filter Q to ${String(q)}.`);
   }
 
   /**
@@ -241,7 +222,7 @@ export default class Reverb {
   public peaks(p: number): void {
     this.options.peaks = p;
     this.buildImpulse();
-    console.debug(`[Reverb.js] Set IR source noise peaks to ${p}.`);
+    console.debug(`[Reverb.js] Set IR source noise peaks to ${String(p)}.`);
   }
 
   /**
@@ -252,7 +233,7 @@ export default class Reverb {
   public scale(s: number): void {
     this.options.scale = s;
     this.buildImpulse();
-    console.debug(`[Reverb.js] Set IR source noise scale to ${s}.`);
+    console.debug(`[Reverb.js] Set IR source noise scale to ${String(s)}.`);
   }
 
   /**
@@ -267,9 +248,9 @@ export default class Reverb {
         this.noise({
           bins: this.options.peaks,
           scale: this.options.scale,
-          rnd: this.options.randomAlgorithm,
-        }),
-      ),
+          rnd: this.options.randomAlgorithm
+        })
+      )
     ];
   }
 
@@ -307,12 +288,7 @@ export default class Reverb {
     return x >= min && x <= max;
   }
 
-  private assertRange(
-    value: number,
-    min: number,
-    max: number,
-    message: string,
-  ): void {
+  private assertRange(value: number, min: number, max: number, message: string): void {
     if (!Reverb.inRange(value, min, max)) {
       throw new RangeError(message);
     }
@@ -343,10 +319,7 @@ export default class Reverb {
   private buildImpulse(): void {
     const rate: number = this.ctx.sampleRate;
     const duration: number = Math.max(Math.floor(rate * this.options.time), 1);
-    const delayDuration: number = Math.max(
-      0,
-      Math.floor(rate * this.options.delay),
-    );
+    const delayDuration: number = Math.max(0, Math.floor(rate * this.options.delay));
     const impulse: AudioBuffer = this.ctx.createBuffer(2, duration, rate);
     const impulseL: Float32Array = new Float32Array(duration);
     const impulseR: Float32Array = new Float32Array(duration);
