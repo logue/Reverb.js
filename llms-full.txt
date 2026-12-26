@@ -102,7 +102,7 @@ Browsers block audio until the user interacts with the page. Create or resume th
 
 ## Using from a CDN \{#using-from-a-cdn}
 
-The UMD build includes its dependencies and sets the global variable `Reverb`. The class is its `default` property. A plain `<script>` tag needs a version later than 1.6.3.
+The UMD build includes its dependencies and sets the global variable `Reverb`. The class is its `default` property. A plain `<script>` tag needs version 1.7.0 or later.
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@logue/reverb/dist/index.umd.js"></script>

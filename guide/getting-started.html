@@ -6,12 +6,12 @@
 <script>{;var defaultLang = "en", langs = ["en","ja"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, base = "/Reverb.js", cleanPathname = pathname.startsWith(base) ? pathname.slice(base.length) || '/' : pathname, pathSegments = cleanPathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (currentLang === defaultLang && langs.includes(targetLang) && targetLang !== defaultLang) {;var newPathSegments = pathSegments.slice();newPathSegments.splice(0, 0, targetLang);;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && cleanPathname.endsWith('/') ? '/' : '';window.location['replace'](base + newPathname + trailingSlash + search);};};};}</script>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/Reverb.js/static/css/styles.6efd58f8cb.css" rel="stylesheet">
-<link rel="preload" href="/Reverb.js/static/js/async/route-de6ebc16c887.ec84ea92f3.js" as="script">
+<link rel="preload" href="/Reverb.js/static/js/async/route-de6ebc16c887.3ff3ba11df.js" as="script">
 <script defer src="/Reverb.js/static/js/styles.1347f12dbf.js"></script>
 <script defer src="/Reverb.js/static/js/lib-react.0c79bace14.js"></script>
 <script defer src="/Reverb.js/static/js/lib-router.a964e822c5.js"></script>
 <script defer src="/Reverb.js/static/js/dv.fb813092fd.js"></script>
-<script defer src="/Reverb.js/static/js/index.61c6055266.js"></script>
+<script defer src="/Reverb.js/static/js/index.c886823e61.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.2.1">
 <meta name="author" content="Logue">
@@ -66,7 +66,7 @@ button?.addEventListener(&#x27;click&#x27;, async () =&gt; {
 <cds-callout-notification kind="warning"><strong>Start from a user action</strong><div>
 Browsers block audio until the user interacts with the page. Create or resume the <code>AudioContext</code> in an event handler such as <code>click</code>.</div></cds-callout-notification>
 <h2 class="rp-toc-include" id="using-from-a-cdn"><a href="#using-from-a-cdn" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Using from a CDN</h2>
-<p>The UMD build includes its dependencies and sets the global variable <code>Reverb</code>. The class is its <code>default</code> property. A plain <code>&lt;script&gt;</code> tag needs a version later than 1.6.3.</p>
+<p>The UMD build includes its dependencies and sets the global variable <code>Reverb</code>. The class is its <code>default</code> property. A plain <code>&lt;script&gt;</code> tag needs version 1.7.0 or later.</p>
 <cds-code-snippet type="multi" copy-text="&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@logue/reverb/dist/index.umd.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
   const context = new AudioContext();
