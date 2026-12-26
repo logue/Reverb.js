@@ -23,5 +23,5 @@ description: Reverbのコンストラクターに渡すオプションと初期�
 | `once`            | `boolean`          | `false`     | 接続済みのとき`connect()`を無視する                                                             |
 
 :::warning
-コンストラクターは範囲を検査しません。また、現在`filterFreq`と`filterQ`は反映されません。[フィルター](../guide/usage#filter)を参照してください。
+`mix`、`filterFreq`、`filterQ`が範囲外のとき、コンストラクターは`RangeError`を投げます。`time`、`decay`、`delay`の範囲は検査しません。
 :::

@@ -60,6 +60,8 @@ export default class Reverb {
 
   private initializeAudioChain(): void {
     this.filterType(this.options.filterType);
+    this.filterFreq(this.options.filterFreq);
+    this.filterQ(this.options.filterQ);
     this.setNoise(this.options.noise);
     this.buildImpulse();
     this.mix(this.options.mix);

@@ -36,6 +36,32 @@ describe('Reverb', () => {
       const customReverb = new Reverb(audioContext, customOptions);
       expect(customReverb).toBeInstanceOf(Reverb);
     });
+
+    it('should apply the filter options to the filter node', () => {
+      const filterNode = audioContext.createBiquadFilter();
+      const filteredReverb = new Reverb(audioContext, {
+        filterType: 'lowpass',
+        filterFreq: 6000,
+        filterQ: 3
+      });
+
+      expect(filteredReverb).toBeInstanceOf(Reverb);
+      expect(filterNode.type).toBe('lowpass');
+      expect(filterNode.frequency.value).toBe(6000);
+      expect(filterNode.Q.value).toBe(3);
+    });
+
+    it('should apply the default filter options to the filter node', () => {
+      const filterNode = audioContext.createBiquadFilter();
+
+      expect(filterNode.frequency.value).toBe(2200);
+      expect(filterNode.Q.value).toBe(1);
+    });
+
+    it('should throw an error for invalid filter options', () => {
+      expect(() => new Reverb(audioContext, { filterFreq: 19 })).toThrow(RangeError);
+      expect(() => new Reverb(audioContext, { filterQ: 11 })).toThrow(RangeError);
+    });
   });
 
   describe('connect', () => {

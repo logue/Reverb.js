@@ -41,14 +41,12 @@ function setEnabled(enabled: boolean): void {
 The filter changes the tone of the echo. The default type `allpass` keeps every frequency.
 
 ```ts
-const reverb = new Reverb(context, { filterType: 'lowpass' });
-reverb.filterFreq(6000);
-reverb.filterQ(1);
+const reverb = new Reverb(context, {
+  filterType: 'lowpass',
+  filterFreq: 6000,
+  filterQ: 1
+});
 ```
-
-:::warning
-The constructor does not apply `filterFreq` and `filterQ` yet. Call the methods after creating the instance, as above.
-:::
 
 ## Version information \{#version}
 

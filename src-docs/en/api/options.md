@@ -23,5 +23,5 @@ Every option is optional.
 | `once`            | `boolean`          | `false`     | Ignore `connect()` while already connected                                                                       |
 
 :::warning
-The constructor does not check the ranges, and it does not apply `filterFreq` and `filterQ` yet. See [Filter](../guide/usage#filter).
+The constructor throws a `RangeError` when `mix`, `filterFreq`, or `filterQ` is out of range. It does not check `time`, `decay`, and `delay`.
 :::

@@ -16,9 +16,9 @@ const reverb = new Reverb(context, {
   decay: 6,
   mix: 0.65,
   noise: 'pink',
-  filterType: 'lowpass'
+  filterType: 'lowpass',
+  filterFreq: 6000
 });
-reverb.filterFreq(6000);
 ```
 
 ## 小さな部屋 \{#small-room}
@@ -31,9 +31,9 @@ const reverb = new Reverb(context, {
   decay: 1,
   mix: 0.25,
   noise: 'white',
-  filterType: 'highpass'
+  filterType: 'highpass',
+  filterFreq: 200
 });
-reverb.filterFreq(200);
 ```
 
 ## リバースリバーブ \{#reverse-reverb}

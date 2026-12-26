@@ -41,14 +41,12 @@ function setEnabled(enabled: boolean): void {
 フィルターで響きの音色を変えられます。初期値の`allpass`は、すべての周波数を通します。
 
 ```ts
-const reverb = new Reverb(context, { filterType: 'lowpass' });
-reverb.filterFreq(6000);
-reverb.filterQ(1);
+const reverb = new Reverb(context, {
+  filterType: 'lowpass',
+  filterFreq: 6000,
+  filterQ: 1
+});
 ```
-
-:::warning
-現在、コンストラクターに渡した`filterFreq`と`filterQ`は反映されません。上の例のように、インスタンスを作成したあとでメソッドを呼び出してください。
-:::
 
 ## バージョン情報 \{#version}
 
