@@ -1,0 +1,401 @@
+---
+url: /Reverb.js/ja/guide/introduction.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# はじめに
+
+Reverb.jsは、[Web Audio API](https://developer.mozilla.org/ja/docs/Web/API/Web_Audio_API)で再生する音にリバーブをかけるライブラリです。
+
+`ConvolverNode`を使うには、通常、実際の部屋の響きを録音したインパルス応答（IR）が必要です。Reverb.jsは録音を使わず、[`@thi.ng/colored-noise`](https://github.com/thi-ng/umbrella/tree/develop/packages/colored-noise)で作ったノイズを減衰させてIRを生成します。
+
+## 信号の流れ \{#signal-flow}
+
+
+```mermaid
+flowchart LR
+Source([Source]) --> Convolver[ConvolverNode]
+Convolver --> Filter[BiquadFilterNode]
+Filter --> Wet[GainNode: wet]
+Source --> Wet
+Source --> Dry[GainNode: dry]
+Wet --> Out[GainNode: output]
+Dry --> Out
+Out --> Destination([destination])
+```
+
+
+`mix`オプションで、ドライ用ゲインとウェット用ゲインの比率を決めます。フィルターがかかるのは、コンボルバーの出力だけです。
+
+## 次のステップ \{#next-steps}
+
+- [使いはじめる](/Reverb.js/ja/guide/getting-started.md)
+- [Playground](/Reverb.js/ja/playground.md)
+
+
+
+---
+url: /Reverb.js/ja/guide/getting-started.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# 使いはじめる
+
+## インストール \{#installation}
+
+ピア依存パッケージと一緒にインストールします。
+
+
+```sh [npm]
+npm install @logue/reverb @thi.ng/colored-noise @thi.ng/random @thi.ng/transducers
+```
+
+```sh [yarn]
+yarn add @logue/reverb @thi.ng/colored-noise @thi.ng/random @thi.ng/transducers
+```
+
+```sh [pnpm]
+pnpm add @logue/reverb @thi.ng/colored-noise @thi.ng/random @thi.ng/transducers
+```
+
+```sh [bun]
+bun add @logue/reverb @thi.ng/colored-noise @thi.ng/random @thi.ng/transducers
+```
+
+```sh [deno]
+deno add npm:@logue/reverb npm:@thi.ng/colored-noise npm:@thi.ng/random npm:@thi.ng/transducers
+```
+
+```sh [vlt]
+vlt install @logue/reverb @thi.ng/colored-noise @thi.ng/random @thi.ng/transducers
+```
+
+
+## 最小の例 \{#minimal-example}
+
+```ts
+import Reverb from '@logue/reverb';
+
+const button = document.querySelector('button');
+
+button?.addEventListener('click', async () => {
+  const context = new AudioContext();
+
+  const response = await fetch('/your-audio.mp3');
+  const source = context.createBufferSource();
+  source.buffer = await context.decodeAudioData(await response.arrayBuffer());
+
+  const reverb = new Reverb(context, { time: 2, decay: 2, mix: 0.5 });
+  reverb.connect(source).connect(context.destination);
+
+  source.start();
+});
+```
+
+`connect()`は出力ノードを返します。これを`destination`か、次のエフェクトにつなぎます。
+
+:::warning ユーザーの操作から始める
+ブラウザは、ユーザーがページを操作するまで音を鳴らしません。`AudioContext`の作成や再開は、`click`などのイベントハンドラー内で行ってください。
+:::
+
+## CDNから使う \{#using-from-a-cdn}
+
+UMD版は依存パッケージを含み、グローバル変数`Reverb`を定義します。クラスはその`default`プロパティです。通常の`<script>`タグで読み込めるのは、1.6.3より後のバージョンです。
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@logue/reverb/dist/index.umd.js"></script>
+<script>
+  const context = new AudioContext();
+  const reverb = new Reverb.default(context);
+</script>
+```
+
+
+
+---
+url: /Reverb.js/ja/guide/usage.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# 使い方
+
+## パラメーターを変更する \{#change-parameters}
+
+オプションごとにメソッドがあり、再生中でも呼び出せます。
+
+```ts
+reverb.mix(0.7);
+reverb.filterType('lowpass');
+reverb.filterFreq(4000);
+reverb.time(5);
+```
+
+IRの形を変えるメソッドは、IRを作り直します。`time`が長いほど時間がかかるので、スライダーにつなぐときは、操作が止まるのを待ってから呼び出してください。どのメソッドが該当するかは[メソッド](/Reverb.js/ja/api/methods.md)を参照してください。
+
+## エフェクトをオン／オフする \{#turn-on-and-off}
+
+先に音源の接続を外してから、リバーブあり、またはなしでつなぎ直します。
+
+```ts
+function setEnabled(enabled: boolean): void {
+  source.disconnect();
+
+  if (enabled) {
+    reverb.connect(source).connect(context.destination);
+  } else {
+    reverb.disconnect(source);
+    source.connect(context.destination);
+  }
+}
+```
+
+`reverb.disconnect()`が止めるのは、コンボルバーの経路だけです。`source.disconnect()`を呼ばないと、音源はドライ用とウェット用のゲインにつながったままになります。
+
+## フィルター \{#filter}
+
+フィルターで響きの音色を変えられます。初期値の`allpass`は、すべての周波数を通します。
+
+```ts
+const reverb = new Reverb(context, {
+  filterType: 'lowpass',
+  filterFreq: 6000,
+  filterQ: 1
+});
+```
+
+## バージョン情報 \{#version}
+
+```ts
+console.log(Reverb.version);
+console.log(Reverb.build);
+```
+
+
+
+---
+url: /Reverb.js/ja/guide/noise.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# ノイズの種類
+
+IRの生成に使うノイズによって、リバーブの質感が決まります。
+
+```ts
+const reverb = new Reverb(context, { noise: 'pink' });
+
+reverb.setNoise('brown');
+```
+
+| 種類 | 特徴 |
+| - | - |
+| `white` | 平坦なスペクトル。標準的なリバーブ |
+| `pink` | 低域が豊か。自然な空間の響き |
+| `brown`, `red` | さらに低域が豊かで、深い響き。どちらの名前でも同じノイズ |
+| `green` | 中域が豊か |
+| `blue` | 高域が豊かで、明るい響き |
+| `violet` | 高域が最も豊か |
+
+`peaks`と`scale`で、ノイズをさらに調整できます。ホワイトノイズでは`peaks`は効きません。
+
+
+
+---
+url: /Reverb.js/ja/guide/presets.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# プリセット
+
+よく使う響きの設定例です。[Playground](/Reverb.js/ja/playground.md)で試聴できます。
+
+## 大きなホール \{#large-hall}
+
+高域を抑えた、長い残響です。
+
+```ts
+const reverb = new Reverb(context, {
+  time: 8,
+  decay: 6,
+  mix: 0.65,
+  noise: 'pink',
+  filterType: 'lowpass',
+  filterFreq: 6000
+});
+```
+
+## 小さな部屋 \{#small-room}
+
+短く控えめな残響です。
+
+```ts
+const reverb = new Reverb(context, {
+  time: 1,
+  decay: 1,
+  mix: 0.25,
+  noise: 'white',
+  filterType: 'highpass',
+  filterFreq: 200
+});
+```
+
+## リバースリバーブ \{#reverse-reverb}
+
+残響が減衰せず、だんだん大きくなります。
+
+```ts
+const reverb = new Reverb(context, {
+  reverse: true,
+  time: 3,
+  decay: 4,
+  mix: 0.6,
+  noise: 'blue'
+});
+```
+
+
+
+---
+url: /Reverb.js/ja/api/index.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# APIの概要
+
+```ts
+import Reverb from '@logue/reverb';
+
+const reverb = new Reverb(context, options);
+```
+
+| 引数 | 型 | 説明 |
+| - | - | - |
+| `context` | `AudioContext` | ノードの作成に使うコンテキスト |
+| `options` | `Partial<ReverbOptions>` | 省略可。[オプション](/Reverb.js/ja/api/options.md)を参照 |
+
+## ページ \{#pages}
+
+- [オプション](/Reverb.js/ja/api/options.md)
+- [メソッド](/Reverb.js/ja/api/methods.md)
+
+## 静的プロパティ \{#static-properties}
+
+| プロパティ | 型 | 説明 |
+| - | - | - |
+| `Reverb.version` | `string` | パッケージのバージョン |
+| `Reverb.build` | `string` | ビルド日時（ISO 8601） |
+
+
+
+---
+url: /Reverb.js/ja/api/options.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# オプション
+
+すべて省略できます。
+
+| オプション | 型 | 初期値 | 説明 |
+| - | - | - | - |
+| `time` | `number` | `2` | IRの長さ。単位は秒（1～50） |
+| `decay` | `number` | `2` | IRの減衰の速さ（0～100） |
+| `delay` | `number` | `0` | IRの先頭に入れる無音の長さ。単位は秒（0～100）。`time`より短くします |
+| `reverse` | `boolean` | `false` | IRを反転する |
+| `mix` | `number` | `0.5` | ドライ（0）とウェット（1）の比率 |
+| `noise` | `Noise` | `'white'` | [ノイズの種類](/Reverb.js/ja/guide/noise.md) |
+| `peaks` | `number` | `2` | ノイズのピーク数 |
+| `scale` | `number` | `1` | ノイズの振幅 |
+| `randomAlgorithm` | `INorm` | `SYSTEM` | [`@thi.ng/random`](https://github.com/thi-ng/umbrella/tree/develop/packages/random)の乱数生成器 |
+| `filterType` | `BiquadFilterType` | `'allpass'` | [フィルターの種類](https://developer.mozilla.org/ja/docs/Web/API/BiquadFilterNode/type) |
+| `filterFreq` | `number` | `2200` | フィルターの周波数。単位はHz（20～20000） |
+| `filterQ` | `number` | `1` | フィルターのQ値（0～10） |
+| `once` | `boolean` | `false` | 接続済みのとき`connect()`を無視する |
+
+:::warning
+`mix`、`filterFreq`、`filterQ`が範囲外のとき、コンストラクターは`RangeError`を投げます。`time`、`decay`、`delay`の範囲は検査しません。
+:::
+
+
+
+---
+url: /Reverb.js/ja/api/methods.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# メソッド
+
+## 接続 \{#connection}
+
+### `connect(sourceNode: AudioNode): AudioNode` \{#connect}
+
+音源をリバーブにつなぎ、出力ノードを返します。
+
+### `disconnect(sourceNode?: AudioNode): AudioNode | undefined` \{#disconnect}
+
+コンボルバーの経路を外し、渡されたノードを返します。音源自体の接続は外しません。[エフェクトをオン／オフする](/Reverb.js/ja/guide/usage.md#turn-on-and-off)を参照してください。
+
+## パラメーター \{#parameters}
+
+同じ名前の[オプション](/Reverb.js/ja/api/options.md)を変更します。`setNoise()`と`setRandomAlgorithm()`は、`noise`と`randomAlgorithm`を変更します。範囲外の値を渡すと`RangeError`が発生します。
+
+| メソッド | 範囲 | IRの再生成 |
+| - | - | - |
+| `mix(value: number)` | 0～1 | なし |
+| `time(value: number)` | 1～50 | あり |
+| `decay(value: number)` | 0～100 | あり |
+| `delay(value: number)` | 0～100 | あり |
+| `reverse(reverse: boolean)` | - | あり |
+| `setNoise(type: Noise)` | - | あり |
+| `peaks(value: number)` | - | あり |
+| `scale(value: number)` | - | あり |
+| `setRandomAlgorithm(algorithm: INorm)` | - | あり |
+| `filterType(type?: BiquadFilterType)` | - | なし |
+| `filterFreq(value: number)` | 20～20000 | なし |
+| `filterQ(value: number)` | 0～10 | なし |
+
+
+
+---
+url: /Reverb.js/ja/playground.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# Playground
+
+Playを押して、設定を変えてみてください。手元の音声ファイルも開けます。
+
+
+
+
+---
+url: /Reverb.js/ja/index.md
+---
+
+> For AI agents: the complete documentation index is available at /Reverb.js/ja/llms.txt, the full documentation bundle is available at /Reverb.js/ja/llms-full.txt.
+
+# Reverb.js
+
+Web Audio API用のリバーブエフェクト
+
+> インパルス応答のファイルを用意せずに、どのAudioNodeにもリバーブをかけられます。
+
+[はじめる](/ja/guide/getting-started) | [Playground](/ja/playground) | [GitHub](https://github.com/logue/Reverb.js)
+
+## Features
+
+- [🎛️ **音声ファイルは不要**](/ja/guide/introduction): インパルス応答は、ブラウザ内でノイズから生成します。
+- [🌈 **7種類のノイズ**](/ja/guide/noise): ホワイト、ピンク、ブラウンなどのノイズで、響きの質感が変わります。
+- [🎚️ **再生中に変更できる**](/ja/guide/usage): どのパラメーターも、再生中にメソッドで変更できます。
+- [🧩 **型定義つき、フレームワーク非依存**](/ja/api/): TypeScript製で、必要なのはAudioContextだけです。
+
+

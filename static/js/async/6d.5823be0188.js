@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunk_logue_reverb=self.rspackChunk_logue_reverb||[]).push([["6d"],{cc(e,r,a){a.N(r);var t=a.r("Xu"),l=a.r("U6"),s=a.r("ak");let c=class extends t.default{static get eventBeforeChangeSelection(){return"cds-table-change-selection-all"}};var u=c=s.A([l.Q("cds-table-header-row")],c);a.d(r,{},{default:u})}}]);

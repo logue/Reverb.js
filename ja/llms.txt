@@ -1,0 +1,21 @@
+# Reverb.js
+
+> JavaScript Reverb effect class
+
+## ガイド
+
+- [はじめに](/Reverb.js/ja/guide/introduction.md): Reverb.jsの役割と、音が内部のオーディオノードをどう流れるかを説明します。
+- [使いはじめる](/Reverb.js/ja/guide/getting-started.md): Reverb.jsをインストールして、音にリバーブをかけるまでの手順です。
+- [使い方](/Reverb.js/ja/guide/usage.md): 再生中のパラメーター変更、エフェクトのオン／オフ、フィルターの使い方を説明します。
+- [ノイズの種類](/Reverb.js/ja/guide/noise.md): インパルス応答の生成に使う、カラードノイズの種類を選びます。
+- [プリセット](/Reverb.js/ja/guide/presets.md): 大きなホール、小さな部屋、リバースリバーブの設定例です。
+
+## API
+
+- [APIの概要](/Reverb.js/ja/api/index.md): Reverbクラスのコンストラクターと静的プロパティです。
+- [オプション](/Reverb.js/ja/api/options.md): Reverbのコンストラクターに渡すオプションと初期値です。
+- [メソッド](/Reverb.js/ja/api/methods.md): リバーブを接続するメソッドと、パラメーターを変更するメソッドです。
+
+## Playground
+
+- [Playground](/Reverb.js/ja/playground.md): Reverb.jsのデモです。音を再生しながら、すべてのパラメーターを変更できます。

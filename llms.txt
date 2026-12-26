@@ -1,0 +1,21 @@
+# Reverb.js
+
+> JavaScript Reverb effect class
+
+## Guide
+
+- [Introduction](/Reverb.js/guide/introduction.md): What Reverb.js does and how the sound flows through its audio nodes.
+- [Getting Started](/Reverb.js/guide/getting-started.md): Install Reverb.js and add reverb to a sound.
+- [Usage](/Reverb.js/guide/usage.md): Change reverb parameters during playback, turn the effect on and off, and use the filter.
+- [Noise Types](/Reverb.js/guide/noise.md): Choose the colored noise that Reverb.js uses to generate the impulse response.
+- [Presets](/Reverb.js/guide/presets.md): Example settings for a large hall, a small room, and a reverse reverb.
+
+## API
+
+- [API Overview](/Reverb.js/api/index.md): Constructor and static properties of the Reverb class.
+- [Options](/Reverb.js/api/options.md): Options of the Reverb constructor and their default values.
+- [Methods](/Reverb.js/api/methods.md): Methods that connect the reverb and change its parameters.
+
+## Playground
+
+- [Playground](/Reverb.js/playground.md): Live demo of Reverb.js. Change every parameter while a sound plays.
