@@ -14,7 +14,7 @@
   const BINS = 96;
   const MAX_LINES = 140;
   const Z_STEP = 3;
-  const ASPECT_RATIO = 1024 / 320;
+  const ASPECT_RATIO = 16 / 10;
   const MAX_FREQUENCY_HZ = 20_000;
   const BACKGROUND = 0x16_16_16;
 

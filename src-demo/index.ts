@@ -1,6 +1,7 @@
 /** Demo Code */
 // Carbon Web Components used by the demo.
 // They must be registered before Vue mounts so that props are set as DOM properties.
+import '@carbon/web-components/es/components/accordion/index.js';
 import '@carbon/web-components/es/components/button/index.js';
 import '@carbon/web-components/es/components/file-uploader/index.js';
 import '@carbon/web-components/es/components/grid/index.js';

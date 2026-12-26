@@ -38,9 +38,10 @@ export function useEmbed(dark: Ref<boolean>): void {
   }
 
   function postHeight(): void {
+    // Not `scrollHeight`: it is never smaller than the iframe, so the iframe could not shrink.
     const message: ResizeIframeMessage = {
       type: 'resize-iframe',
-      height: String(document.documentElement.scrollHeight)
+      height: String(Math.ceil(document.body.getBoundingClientRect().height))
     };
     globalThis.parent.postMessage(message, origin);
   }

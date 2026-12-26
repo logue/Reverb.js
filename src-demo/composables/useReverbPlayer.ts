@@ -18,6 +18,8 @@ export type ReverbPlayer = {
   pause: () => Promise<void>;
   stop: () => void;
   load: (file: File) => Promise<void>;
+  /** Stop and go back to the default sound. */
+  reset: () => void;
 };
 
 /** Wait before applying changes: most of them rebuild the impulse response, which is slow. */
@@ -81,9 +83,6 @@ export function useReverbPlayer(defaultUrl: string): ReverbPlayer {
     if (!reverb) {
       const { enabled: _enabled, ...options } = settings;
       reverb = new Reverb(getContext(), options);
-      // The constructor does not apply these two options to the filter node.
-      reverb.filterFreq(settings.filterFreq);
-      reverb.filterQ(settings.filterQ);
       applied = { ...settings };
     }
     return reverb;
@@ -164,6 +163,12 @@ export function useReverbPlayer(defaultUrl: string): ReverbPlayer {
     await decode(async () => await file.arrayBuffer());
   }
 
+  function reset(): void {
+    stop();
+    buffer = undefined;
+    state.value = 'stopped';
+  }
+
   watch(() => settings.enabled, connect);
   watch(settings, () => {
     clearTimeout(timer);
@@ -176,5 +181,5 @@ export function useReverbPlayer(defaultUrl: string): ReverbPlayer {
     void context?.close();
   });
 
-  return { settings, state, analyser, play, pause, stop, load };
+  return { settings, state, analyser, play, pause, stop, load, reset };
 }

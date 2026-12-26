@@ -21,7 +21,16 @@
   useAnimationFrame(() => {
     const context = canvas.value?.getContext('2d');
     if (!canvas.value || !context) return;
-    const { width, height } = canvas.value;
+    // Match the drawing buffer to the displayed size, so that the labels keep their size.
+    const { clientWidth: width, clientHeight: height } = canvas.value;
+    const ratio = globalThis.devicePixelRatio;
+    const bufferWidth = Math.round(width * ratio);
+    const bufferHeight = Math.round(height * ratio);
+    if (canvas.value.width !== bufferWidth || canvas.value.height !== bufferHeight) {
+      canvas.value.width = bufferWidth;
+      canvas.value.height = bufferHeight;
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
     const toY = (db: number): number => ((MAX_DB - db) / (MAX_DB - MIN_DB)) * height;
 
     context.fillStyle = '#161616';
@@ -59,12 +68,5 @@
 </script>
 
 <template>
-  <canvas
-    ref="canvas"
-    class="graph"
-    width="1024"
-    height="320"
-    role="img"
-    aria-label="Frequency spectrum"
-  />
+  <canvas ref="canvas" class="graph" role="img" aria-label="Frequency spectrum" />
 </template>

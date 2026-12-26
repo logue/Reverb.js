@@ -73,6 +73,11 @@ body {
   .app-main {
     padding-top: 0;
   }
+
+  // No fixed header to stay clear of.
+  .visualizer {
+    top: 0;
+  }
 }
 
 .app-footer {
@@ -122,31 +127,56 @@ h3 {
 }
 
 // `cds-grid` is inline by default, which ignores block padding.
-.player,
-.controls {
+.player {
   display: block;
+  padding-block: var(--cds-spacing-05, 1rem);
 }
 
-.controls {
-  padding-block: var(--cds-spacing-07, 2rem);
+.panel {
+  padding-block: var(--cds-spacing-05, 1rem);
+}
+
+.fields {
+  display: grid;
+  // Let the fields shrink below their content width on small screens.
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cds-spacing-06, 1.5rem);
+}
+
+// Make room for five digits (20000 Hz) in the fixed-width number box.
+cds-slider-input {
+  --cds-layout-density-padding-inline: 0.5rem;
+}
+
+// Keep the graph in view while scrolling through the controls, below the fixed header.
+.visualizer {
+  position: sticky;
+  top: 4rem;
+  align-self: start;
 }
 
 .graph {
   display: block;
   width: 100%;
-  aspect-ratio: 1024 / 320;
+  aspect-ratio: 16 / 10;
 }
 
-.transport,
-.toggles {
+.transport {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--cds-spacing-05, 1rem);
 }
 
-.toggles {
-  gap: var(--cds-spacing-07, 2rem);
+.status cds-callout-notification {
+  max-inline-size: none;
+}
+
+.status {
+  margin-block: var(--cds-spacing-05, 1rem);
+}
+
+.file-actions {
   margin-block-start: var(--cds-spacing-05, 1rem);
 }
 

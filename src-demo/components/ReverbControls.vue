@@ -3,7 +3,9 @@
 
   import type { Settings } from '../types/Settings';
 
-  /** Controls for every reverb parameter. */
+  import SettingSlider from './SettingSlider.vue';
+
+  /** Controls for every reverb parameter except on/off. */
   defineProps<{ settings: Settings }>();
   const emit = defineEmits<{ update: [changes: Partial<Settings>] }>();
 
@@ -30,8 +32,7 @@
       min: 0,
       max: 5,
       step: 0.01
-    },
-    { key: 'mix', label: 'Dry / Wet', help: '0 is the original sound', min: 0, max: 1, step: 0.01 }
+    }
   ];
   const noiseSliders: SliderDefinition[] = [
     { key: 'peaks', label: 'Peaks', help: 'Not used by white noise', min: 1, max: 32, step: 1 },
@@ -63,116 +64,91 @@
   function update(changes: Partial<Settings>): void {
     emit('update', changes);
   }
-
-  function onSlider(
-    slider: SliderDefinition,
-    event: CustomEvent<{ value: number | string }>
-  ): void {
-    const value = Number(event.detail.value);
-    // The text box can hold an unfinished or out-of-range number.
-    if (value >= slider.min && value <= slider.max) update({ [slider.key]: value });
-  }
 </script>
 
 <template>
-  <cds-grid class="controls" full-width with-row-gap>
-    <cds-column sm="4" md="8" lg="16">
-      <h2>Reverb</h2>
-      <div class="toggles">
-        <cds-toggle
-          label-a="On"
-          label-b="Off"
-          label-text="Reverb"
-          :toggled="settings.enabled"
-          @cds-toggle-changed="update({ enabled: $event.detail.checked })"
+  <SettingSlider
+    :max="1"
+    :min="0"
+    :model-value="settings.mix"
+    :step="0.01"
+    help="0 is the original sound"
+    label="Dry / Wet"
+    @update:model-value="update({ mix: $event })"
+  />
+
+  <cds-accordion>
+    <cds-accordion-item title="Impulse response" open>
+      <div class="fields">
+        <SettingSlider
+          v-for="{ key, ...slider } in impulseSliders"
+          v-bind="slider"
+          :key="key"
+          :model-value="settings[key]"
+          @update:model-value="update({ [key]: $event })"
         />
         <cds-toggle
+          :toggled="settings.reverse"
           label-a="On"
           label-b="Off"
-          label-text="Reverse impulse response"
-          :toggled="settings.reverse"
+          label-text="Reverse"
           @cds-toggle-changed="update({ reverse: $event.detail.checked })"
         />
       </div>
-    </cds-column>
+    </cds-accordion-item>
 
-    <cds-column sm="4" md="8" lg="16"><h3>Impulse response</h3></cds-column>
-    <cds-column v-for="slider in impulseSliders" :key="slider.key" sm="4" md="4" lg="8">
-      <cds-slider
-        :value="settings[slider.key]"
-        :label-text="slider.label"
-        :min="slider.min"
-        :max="slider.max"
-        :step="slider.step"
-        @cds-slider-changed="onSlider(slider, $event)"
-      >
-        <cds-slider-input type="number" :aria-label="slider.label" />
-      </cds-slider>
-      <p class="help">{{ slider.help }}</p>
-    </cds-column>
-
-    <cds-column sm="4" md="8" lg="16"><h3>Noise</h3></cds-column>
-    <cds-column sm="4" md="8" lg="16">
-      <cds-select
-        :value="settings.noise"
-        label-text="Noise type"
-        @cds-select-selected="update({ noise: $event.detail.value as Noise })"
-      >
-        <cds-select-item
-          v-for="noise in noiseTypes"
-          :key="noise"
-          :value="noise"
-          :selected="noise === settings.noise"
+    <cds-accordion-item title="Noise">
+      <div class="fields">
+        <cds-select
+          :value="settings.noise"
+          label-text="Noise type"
+          @cds-select-selected="update({ noise: $event.detail.value as Noise })"
         >
-          {{ noise }}
-        </cds-select-item>
-      </cds-select>
-    </cds-column>
-    <cds-column v-for="slider in noiseSliders" :key="slider.key" sm="4" md="4" lg="8">
-      <cds-slider
-        :value="settings[slider.key]"
-        :disabled="slider.key === 'peaks' && settings.noise === 'white'"
-        :label-text="slider.label"
-        :min="slider.min"
-        :max="slider.max"
-        :step="slider.step"
-        @cds-slider-changed="onSlider(slider, $event)"
-      >
-        <cds-slider-input type="number" :aria-label="slider.label" />
-      </cds-slider>
-      <p class="help">{{ slider.help }}</p>
-    </cds-column>
+          <cds-select-item
+            v-for="noise in noiseTypes"
+            :key="noise"
+            :value="noise"
+            :selected="noise === settings.noise"
+          >
+            {{ noise }}
+          </cds-select-item>
+        </cds-select>
+        <SettingSlider
+          v-for="{ key, ...slider } in noiseSliders"
+          v-bind="slider"
+          :key="key"
+          :disabled="key === 'peaks' && settings.noise === 'white'"
+          :model-value="settings[key]"
+          @update:model-value="update({ [key]: $event })"
+        />
+      </div>
+    </cds-accordion-item>
 
-    <cds-column sm="4" md="8" lg="16"><h3>Filter</h3></cds-column>
-    <cds-column sm="4" md="8" lg="16">
-      <cds-select
-        :value="settings.filterType"
-        label-text="Filter type"
-        helper-text="allpass keeps every frequency"
-        @cds-select-selected="update({ filterType: $event.detail.value as BiquadFilterType })"
-      >
-        <cds-select-item
-          v-for="type in filterTypes"
-          :key="type"
-          :value="type"
-          :selected="type === settings.filterType"
+    <cds-accordion-item title="Filter">
+      <div class="fields">
+        <cds-select
+          :value="settings.filterType"
+          helper-text="allpass keeps every frequency"
+          label-text="Filter type"
+          @cds-select-selected="update({ filterType: $event.detail.value as BiquadFilterType })"
         >
-          {{ type }}
-        </cds-select-item>
-      </cds-select>
-    </cds-column>
-    <cds-column v-for="slider in filterSliders" :key="slider.key" sm="4" md="4" lg="8">
-      <cds-slider
-        :value="settings[slider.key]"
-        :label-text="slider.label"
-        :min="slider.min"
-        :max="slider.max"
-        :step="slider.step"
-        @cds-slider-changed="onSlider(slider, $event)"
-      >
-        <cds-slider-input type="number" :aria-label="slider.label" />
-      </cds-slider>
-      <p class="help">{{ slider.help }}</p>
-    </cds-column>
-  </cds-grid>
+          <cds-select-item
+            v-for="type in filterTypes"
+            :key="type"
+            :value="type"
+            :selected="type === settings.filterType"
+          >
+            {{ type }}
+          </cds-select-item>
+        </cds-select>
+        <SettingSlider
+          v-for="{ key, ...slider } in filterSliders"
+          v-bind="slider"
+          :key="key"
+          :model-value="settings[key]"
+          @update:model-value="update({ [key]: $event })"
+        />
+      </div>
+    </cds-accordion-item>
+  </cds-accordion>
 </template>
