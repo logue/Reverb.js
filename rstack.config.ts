@@ -290,6 +290,11 @@ define.test({
   // The Web Audio API is mocked in `src/__tests__/setup.ts`, so no DOM is needed.
   testEnvironment: 'node',
   include: ['src/**/__tests__/**/*.spec.ts'],
+  // Set by `.circleci/test-suites.yml`. The report needs its own file because
+  // stdout also carries the library's `console.debug` output.
+  ...(process.env.JUNIT_OUTPUT_FILE && {
+    reporters: ['default', ['junit', { outputPath: process.env.JUNIT_OUTPUT_FILE }]]
+  }),
   source: {
     tsconfigPath: './tsconfig.rstest.json'
   }

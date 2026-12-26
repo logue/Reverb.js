@@ -1,0 +1,6 @@
+---
+name: ci tests
+discover: pnpm exec rs test list --files-only
+run: JUNIT_OUTPUT_FILE="<< outputs.junit >>" pnpm exec rs test run << test.atoms >>
+options:
+  store-test-results: true
