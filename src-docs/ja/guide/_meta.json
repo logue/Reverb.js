@@ -1,0 +1,15 @@
+[
+  {
+    "type": "section-header",
+    "label": "はじめに"
+  },
+  "introduction",
+  "getting-started",
+  {
+    "type": "section-header",
+    "label": "ガイド"
+  },
+  "usage",
+  "noise",
+  "presets"
+]

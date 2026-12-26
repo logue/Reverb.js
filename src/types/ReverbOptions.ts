@@ -1,6 +1,7 @@
-import type { INorm } from '@thi.ng/random';
 import { SYSTEM } from '@thi.ng/random';
+
 import type { Noise } from '@/types/Noise';
+import type { INorm } from '@thi.ng/random';
 
 /** Reverb Option */
 export type ReverbOptions = {
@@ -52,5 +53,5 @@ export const ReverbOptions: ReverbOptions = {
   filterFreq: 2200,
   filterQ: 1,
   mix: 0.5,
-  once: false,
+  once: false
 };

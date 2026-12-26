@@ -5,29 +5,14 @@ import {
   pink,
   red,
   violet,
-  white,
+  white
 } from '@thi.ng/colored-noise';
 
 /** Noise Type */
-export type Noise =
-  | 'blue'
-  | 'brown'
-  | 'green'
-  | 'pink'
-  | 'red'
-  | 'violet'
-  | 'white';
+export type Noise = 'blue' | 'brown' | 'green' | 'pink' | 'red' | 'violet' | 'white';
 
-/** All valid {@link NoiseType} values. */
-export const noiseTypes: Noise[] = [
-  'blue',
-  'brown',
-  'green',
-  'pink',
-  'red',
-  'violet',
-  'white',
-];
+/** All valid {@link Noise} values. */
+export const noiseTypes: Noise[] = ['blue', 'brown', 'green', 'pink', 'red', 'violet', 'white'];
 
 /** Map of noise types to their respective generator functions. */
 export const Noise: Record<Noise, NoiseGenerator> = {
@@ -37,12 +22,12 @@ export const Noise: Record<Noise, NoiseGenerator> = {
   pink,
   red,
   violet,
-  white,
+  white
 };
 
 /** A colored-noise generator function. */
 export type NoiseGenerator = (
-  opts?: Partial<ColoredNoiseOpts>,
+  options?: Partial<ColoredNoiseOpts>
 ) => Generator<number, void, unknown>;
 
 export default Noise;
