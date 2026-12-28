@@ -203,7 +203,7 @@ snapshots:
 				},
 				"@thi.ng/transducers": {
 					"specifier": "^9.7",
-					"version": "9.7.3",
+					"version": "9.7.4",
 				},
 			},
 			"devDependencies": {
@@ -986,7 +986,7 @@ snapshots:
 			"dependencies": {
 				"@eslint/object-schema": "3.0.5",
 				"debug": "4.4.3",
-				"minimatch": "11.0.27",
+				"minimatch": "11.0.28",
 			},
 		},
 
@@ -3875,8 +3875,8 @@ snapshots:
 			"engines": {"node": ">=18"},
 		},
 
-		"@thi.ng/math@5.15.19": {
-			"integrity": "sha512-VE5ojG42ZgAxw+4l+DbTCTA9A1fvGev+ltf6THk+1NY9Yb3o5nULajuTlFGh7+1+Kz9vLUmSSf0TFTCHkjOM+A==",
+		"@thi.ng/math@5.15.20": {
+			"integrity": "sha512-b84AXaqkDxGZniqXcCS/XXJZXOTiKswFYjBJUwN7ulqEQ75ueFzayC3rUF2OhxEjuqG4oKXcCaW6we1K0HHxdA==",
 			"engines": {"node": ">=18"},
 			"dependencies": {
 				"@thi.ng/api": "8.12.29",
@@ -3897,8 +3897,8 @@ snapshots:
 			"engines": {"node": ">=18"},
 		},
 
-		"@thi.ng/transducers@9.7.3": {
-			"integrity": "sha512-al4VRLqKWwh55t+FNMELTPLZCLy4dU5t2kqwwjy63LD3zK99QpHk+AEp73emhW4Zz7LPKVLLUfZ62KlH8ur/rg==",
+		"@thi.ng/transducers@9.7.4": {
+			"integrity": "sha512-sEbi+ugklEtoe/ifPiQNCvPJw0wenQhXZqig2fi8Wjzdyo1gxqd+kCiRgAjaS5b1hggkGLU8oYOLXXTuZnfEDw==",
 			"engines": {"node": ">=18"},
 			"dependencies": {
 				"@thi.ng/api": "8.12.29",
@@ -3907,7 +3907,7 @@ snapshots:
 				"@thi.ng/compare": "2.5.17",
 				"@thi.ng/compose": "3.0.68",
 				"@thi.ng/errors": "2.6.20",
-				"@thi.ng/math": "5.15.19",
+				"@thi.ng/math": "5.15.20",
 				"@thi.ng/random": "4.1.57",
 				"@thi.ng/timestamp": "1.1.48",
 			},
@@ -4578,8 +4578,8 @@ snapshots:
 			},
 		},
 
-		"ansis@4.6.0": {
-			"integrity": "sha512-wz6SzXjMHELF8Q0dvMj3HKSRvnOxFwE91kH2BSgAf3ogDujfsjCdwUAsMfKtFonIIH8zSJHJXjeeDeyBkUP5ZQ==",
+		"ansis@4.6.1": {
+			"integrity": "sha512-9t65sqMkQmFgnUfOoohPxiS5Smax/Gl/u4QvNCupaKrjsy4w9Xx7/UIiSSePlFsLfYZgjkjOYFcCmXl3+1ReBg==",
 			"engines": {"node": ">=14"},
 		},
 
@@ -5049,7 +5049,7 @@ snapshots:
 				"imurmurhash": "0.1.4",
 				"is-glob": "4.0.3",
 				"json-stable-stringify-without-jsonify": "1.0.1",
-				"minimatch": "11.0.27",
+				"minimatch": "11.0.28",
 				"natural-compare": "1.4.0",
 				"optionator": "0.9.4",
 			},
@@ -5280,11 +5280,11 @@ snapshots:
 			},
 		},
 
-		"glob@15.0.15": {
-			"integrity": "sha512-pCsvw1D5SH+xXpdQlJvTeWpC7KaiRK0B5odOKqhtRa5UgOOWlsfdT62vjwNqALiNhRpsy9EY9WhlkTmdtE2lZg==",
+		"glob@15.0.17": {
+			"integrity": "sha512-ZClFXPgIQl/n2mIs2fLmWdbzqW73zXTxz3woo0+UkRHC+eN3HqP/y52rWgDtjjXdTJr/lG8gbExvZBAQKWvLHw==",
 			"engines": {"node": "20 || >=22"},
 			"dependencies": {
-				"minimatch": "11.0.27",
+				"minimatch": "11.0.28",
 				"path-scurry": "4.1.6",
 			},
 		},
@@ -5386,7 +5386,7 @@ snapshots:
 				"mdast-util-mdxjs-esm": "2.0.1",
 				"property-information": "7.2.0",
 				"space-separated-tokens": "2.0.2",
-				"style-to-object": "2.0.3",
+				"style-to-object": "2.0.4",
 				"unist-util-position": "5.0.0",
 				"zwitch": "2.0.4",
 			},
@@ -5430,7 +5430,7 @@ snapshots:
 				"mdast-util-mdxjs-esm": "2.0.1",
 				"property-information": "7.2.0",
 				"space-separated-tokens": "2.0.2",
-				"style-to-object": "2.0.3",
+				"style-to-object": "2.0.4",
 				"unist-util-position": "5.0.0",
 				"vfile-message": "4.0.4",
 			},
@@ -5527,8 +5527,8 @@ snapshots:
 			"engines": {"node": ">=0.8.19"},
 		},
 
-		"inline-style-parser@0.2.10": {
-			"integrity": "sha512-gotpeNUsfSJRZghUyeKSzzPDb4h4dbJlwyq5Obno2TkojUzJ0V83U8n9XJrApd1EBRmeE/2vVTfeT1sBJvJ2Pg==",
+		"inline-style-parser@0.2.11": {
+			"integrity": "sha512-3/nbHFzf1mNvNFGNHTRcBzNfoWCn6m388jFVDIn3clSp09NRhvN51skXZ7En4CFL2VuJQOseuBHiWdm8JHuaww==",
 		},
 
 		"is-absolute-url@4.0.1": {
@@ -6727,8 +6727,8 @@ snapshots:
 			"engines": {"node": ">=18"},
 		},
 
-		"minimatch@11.0.27": {
-			"integrity": "sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==",
+		"minimatch@11.0.28": {
+			"integrity": "sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==",
 			"engines": {"node": "20 || >=22"},
 			"dependencies": {
 				"@isaacs/nonrecursive-glob-match": "1.1.13",
@@ -7421,7 +7421,7 @@ snapshots:
 			"engines": {"node": "20 || >=22"},
 			"hasBin": true,
 			"dependencies": {
-				"glob": "15.0.15",
+				"glob": "15.0.17",
 				"package-json-from-dist": "1.0.1",
 			},
 		},
@@ -7877,10 +7877,10 @@ snapshots:
 			},
 		},
 
-		"style-to-object@2.0.3": {
-			"integrity": "sha512-ZxUniUoZw9TC4d2lfubRncFpsKpNptMlXUo/Rn4kfuPUyBcQsEzrMcJ2oryqkZ2OIEo4KgZVcjzytK9s0SKjrA==",
+		"style-to-object@2.0.4": {
+			"integrity": "sha512-ZZWe86ddIgJfBZ6ebn4te2Ahz92lSkuV8UyticLZI0ODtaO6fGI/dY9onoLWT9Ybd6TVfTHUtDo+eS2l1K5vaw==",
 			"dependencies": {
-				"inline-style-parser": "0.2.10",
+				"inline-style-parser": "0.2.11",
 			},
 		},
 
@@ -8279,7 +8279,7 @@ snapshots:
 				},
 			},
 			"dependencies": {
-				"ansis": "4.6.0",
+				"ansis": "4.6.1",
 				"error-stack-parser-es": "1.0.5",
 				"obug": "2.2.1",
 				"ohash": "2.0.12",

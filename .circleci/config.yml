@@ -3,10 +3,19 @@ version: 2.1
 jobs:
   test:
     docker:
-      - image: cimg/node:26.15.1
+      # Follow the latest Node.js 26, as GitHub Actions does with `node-version: 26`.
+      - image: cimg/node:26
     resource_class: medium
     steps:
       - checkout
+      # cimg/node ships only npm and Yarn, and Node.js 25 and later no longer bundle
+      # Corepack, so pnpm has to be installed. Use the version in `packageManager`.
+      - run:
+          name: Install pnpm
+          command: |
+            PNPM_VERSION="$(node -p "require('./package.json').packageManager.split('@')[1]")"
+            sudo npm install --global "pnpm@${PNPM_VERSION}"
+            pnpm --version
       # --ignore-scripts skips "prepare" (Git hooks), which CI does not need.
       - run:
           name: Install dependencies
